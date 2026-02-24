@@ -77,6 +77,10 @@ header .bottom .left {
   padding: .3rem;
   border-radius: 50%;
   transition: all .3s ease;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .icon:hover {
@@ -88,6 +92,16 @@ header .bottom .left {
   background-color: #dde4f3;
   padding: .3rem;
   border-radius: 50%;
+  cursor: pointer;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.row > .profile-container {
+  padding-left: .5rem;
+  padding-top: .5rem;
 }
 
 header .bottom .left p {
@@ -114,7 +128,7 @@ nav.right a:hover {
 
 main {
   grid-area: 2/2/3/2;
-  margin: 2rem;
+  margin: 2rem 1.2rem 2rem 2rem;
 
   display: grid;
   grid-template-columns: 4fr 1fr;
@@ -126,7 +140,7 @@ main h3:not(.aside .announcements-container +  h3:last-of-type) {
 }
 
 .announcements-container + h3 {
-  margin: .5rem 0 .5rem 0;
+  margin: 1.1rem 0 .5rem 0;
 }
 
 main .projects section {
@@ -134,12 +148,25 @@ main .projects section {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 2rem;
 
-  margin: 0 1rem 0 0;
+  margin: 0 .4rem 0 0;
+}
+
+.card,
+.announcement {
+  line-height: 1.5;
+}
+
+.announcement p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .projects section .card {
   background-color: #fff;
-  padding: 1rem;
+  padding: 1.2rem;
   border-radius: 0 .4rem .4rem 0;
   position: relative;
   box-shadow: 0px 1px 8px rgba(0, 0, 0, .1);
@@ -150,11 +177,16 @@ main .projects section {
   gap: 1rem;
 }
 
+.card .card-content p,
+.announcement p {
+  color: #677288;
+}
+
 .interactivities {
   align-self: end;
 
   display: flex;
-  gap: 1rem;
+  gap: .3rem;
 }
 
 .projects section .card:hover {
@@ -182,13 +214,13 @@ main .aside section {
 .aside section .announcements-container,
 .aside section .trending {
   background-color: #fff;
-  padding: 1rem;
+  padding: 1.5rem;
   border-radius: .4rem;
   box-shadow: 0px 2px 8px rgba(0, 0, 0, .1);
 }
 
 .announcement {
-  margin-bottom: .9rem;
+  margin-bottom: 1.2rem;
   position: relative;
 }
 
@@ -200,11 +232,21 @@ main .aside section {
  position: absolute;
  left: 0;
  right: 0;
- bottom: -.4rem; 
+ bottom: -.6rem; 
 }
 
 .announcement:last-of-type {
   margin-bottom: 0;
+}
+
+.announcement p {
+  color: #677288;
+}
+
+.trending {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .trending .row {
@@ -214,7 +256,7 @@ main .aside section {
 
 .trending .row p:nth-child(2) {
   font-size: .8rem;
-  color: #53565e;
+  color: #677288;
 }
 
 aside {
@@ -225,7 +267,7 @@ aside {
 
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 2.5rem;
 
   position: fixed;
   top: 0;
